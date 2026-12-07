@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KONTAKT - Saigoner Bistro</title>
+  <meta name="description"
+    content="Find Saigoner Bistro på Øster Farimagsgade 12, 2100 København Ø. Se åbningstider, book bord og læs artiklen fra ØsterbroLIV.">
+  <link rel="icon" href="assets/images/brand/favicon.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="assets/images/brand/favicon.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Spring til indhold</a>
+
+  <!-- Floating Obsidian Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Saigoner Bistro forside">
+        <img src="assets/images/brand/logo-light.png" alt="Saigoner Bistro logo" class="brand-logo">
+      </a>
+
+      <nav class="site-nav" aria-label="Hovednavigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Forside</a></li>
+          <li><a href="menu.html" class="nav-link">Menu</a></li>
+          <li><a href="take-away.html" class="nav-link">Take Away</a></li>
+          <li><a href="kontakt.html" class="nav-link is-active" aria-current="page">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://live.tebi.co/ecom/reservations/662376_9d857a9c17abefe701308232e953c8c048909cb44379c7cc7f8ed5cdf0fb355d"
+          class="btn-lux btn-lux--crimson btn-lux--sm" target="_blank" rel="noopener noreferrer">Book bord</a>
+        <button type="button" class="nav-toggle" data-nav-toggle aria-label="Åbn menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Drawer -->
+  <div class="mobile-drawer" data-mobile-drawer aria-hidden="true">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html" class="mobile-nav-link"><span>Forside</span><span class="text-gold">01</span></a></li>
+      <li><a href="menu.html" class="mobile-nav-link"><span>Menu</span><span class="text-gold">02</span></a></li>
+      <li><a href="take-away.html" class="mobile-nav-link"><span>Take Away</span><span class="text-gold">03</span></a>
+      </li>
+      <li><a href="kontakt.html" class="mobile-nav-link is-active"><span>Kontakt</span><span
+            class="text-gold">04</span></a></li>
+    </ul>
+    <div style="display:flex; flex-direction:column; gap:18px; padding-top:28px;">
+      <a href="https://live.tebi.co/ecom/reservations/662376_9d857a9c17abefe701308232e953c8c048909cb44379c7cc7f8ed5cdf0fb355d"
+        class="btn-lux btn-lux--crimson" target="_blank" rel="noopener noreferrer">Book bord</a>
+      <div class="social-links">
+        <a href="https://www.instagram.com/@saigonerbistro" class="social-icon" target="_blank"
+          rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.6-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.3-.1 1.6-.1 4.9-.1M12 0C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.2 1.4C1.2 2.7.8 3.4.5 4.2.2 5 .1 5.9 0 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.2.2 2.1.5 2.9.3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 2.9.5 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.2-.1 2.1-.2 2.9-.5.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.5-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.2-.2-2.1-.5-2.9-.3-.8-.7-1.5-1.4-2.2-.7-.7-1.4-1.1-2.2-1.4-.8-.3-1.7-.5-2.9-.5C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z" />
+          </svg>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61554125473344" class="social-icon" target="_blank"
+          rel="noopener noreferrer" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M13.5 22v-8.8h3l.5-3.4h-3.5V7.6c0-1 .3-1.7 1.7-1.7H17V2.8c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.6v2.5H6.8v3.4h3V22h3.7z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content">
+
+    <!-- Dark Atmospheric Hero -->
+    <section class="hero hero--sub">
+      <div class="hero__media">
+        <img src="assets/images/bistro/dining-sconces.jpg"
+          alt="Stemningsfulde borde med varm belysning hos Saigoner Bistro" class="hero__bg">
+        <div class="hero__scrim"></div>
+      </div>
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <h1 class="hero__title">Book dit bord <span class="text-gold">i dag</span></h1>
+          <p class="hero__subtitle">… og lad dine smagsløg rejse til Saigon for en enkel aften i dejligt selskab,
+            hyggelig atmosfære og smilende betjening.</p>
+          <div class="btn-row btn-row--center">
+            <a href="https://live.tebi.co/ecom/reservations/662376_9d857a9c17abefe701308232e953c8c048909cb44379c7cc7f8ed5cdf0fb355d"
+              class="btn-lux btn-lux--crimson" target="_blank" rel="noopener noreferrer">Book bord</a>
+            <a href="tel:+4541142100" class="btn-lux btn-lux--gold">+45 4114 2100</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Find os her + Dark-Styled Map -->
+    <section class="section section--glow">
+      <div class="container">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-5" data-reveal>
+            <div class="contact-ledger">
+              <h2 style="margin-bottom:20px;">Find os her</h2>
+
+              <div class="contact-item">
+                <span class="contact-item__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" />
+                    <circle cx="12" cy="10" r="2.5" />
+                  </svg>
+                </span>
+                <div>
+                  <strong style="display:block; color:var(--ink);">Øster Farimagsgade 12</strong>
+                  <span>2100 – København Ø</span>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <span class="contact-item__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.8 2.1z" />
+                  </svg>
+                </span>
+                <div><a href="tel:+4541142100" style="font-weight:600; color:var(--ink);">+45 4114 2100</a></div>
+              </div>
+
+              <div class="contact-item" style="border-bottom:none;">
+                <span class="contact-item__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="M3 7l9 6 9-6" />
+                  </svg>
+                </span>
+                <div><a href="mailto:contact@saigonerbistro.dk"
+                    style="font-weight:600; color:var(--ink);">contact@saigonerbistro.dk</a></div>
+              </div>
+
+              <h3 class="text-gold" style="margin-top:24px; margin-bottom:8px;">Åbningstider</h3>
+              <table class="hours-table" aria-label="Åbningstider">
+                <tbody>
+                  <tr class="is-closed">
+                    <td>Mandag</td>
+                    <td>lukket</td>
+                  </tr>
+                  <tr>
+                    <td>Tirsdag</td>
+                    <td>17 – 21:30</td>
+                  </tr>
+                  <tr>
+                    <td>Onsdag</td>
+                    <td>17 – 21:30</td>
+                  </tr>
+                  <tr>
+                    <td>Torsdag</td>
+                    <td>17 – 21:30</td>
+                  </tr>
+                  <tr>
+                    <td>Fredag</td>
+                    <td>17 – 23</td>
+                  </tr>
+                  <tr>
+                    <td>Lørdag</td>
+                    <td>17 – 23</td>
+                  </tr>
+                  <tr>
+                    <td>Søndag</td>
+                    <td>12 – 15:30</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="kitchen-note">Køkkenet lukker 21 og søndag 15.00</div>
+
+              <div class="btn-row">
+                <a href="https://www.google.com/maps/place/Sàigòner+Bistro/@55.6900826,12.5726586,17z/data=!3m1!4b1!4m16!1m9!4m8!1m0!1m6!1m2!1s0x4652537654a91f49:0x5698a485f201ae26!2sØster+Farimagsgade+12,+2100+København!2m2!1d12.5752335!2d55.6900826!3m5!1s0x4652537654a91f49:0x5698a485f201ae26!8m2!3d55.6900826!4d12.5752335!16s%2Fg%2F11lcq1kf8p?entry=ttu"
+                  class="btn-lux btn-lux--crimson" target="_blank" rel="noopener noreferrer">Google Maps</a>
+              </div>
+
+              <a href="https://www.findsmiley.dk/Sider/KontrolRapport.aspx?Virk6086461" class="smiley-link"
+                target="_blank" rel="noopener noreferrer" aria-label="Se Fødevarestyrelsens Kontrolrapport">
+                <img src="assets/images/brand/smiley.png" alt="Fødevarestyrelsens Smiley rapport">
+                <div>
+                  <strong class="font-display text-gold"
+                    style="display:block; font-size:1.35rem; letter-spacing:0.08em;">Kontrolrapport</strong>
+                  <span style="font-size:0.84rem; color:var(--ink-muted);">Fødevarestyrelsen &middot;
+                    findsmiley.dk</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-7" data-reveal data-delay="120">
+            <div class="map-obsidian">
+              <iframe title="Kort over Sàigòner Bistro, Øster Farimagsgade 12, 2100 København Ø"
+                src="https://maps.google.com/maps?q=S%C3%A0ig%C3%B2ner%20Bistro,%20%C3%98ster%20Farimagsgade%2012,%202100%20K%C3%B8benhavn&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Magazine Press Feature: LÆS MERE OM OS … -->
+    <section class="section section--obsidian section--crimson-glow">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2>LÆS MERE OM OS</h2>
+        </div>
+
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-7" data-reveal>
+            <article class="press-editorial">
+              <div class="press-byline">
+                <span>Skrevet af <strong style="color:var(--ink);">André Bentsen</strong></span>
+                <a href="mailto:andre@osterbroliv.dk" class="text-gold">andre@osterbroliv.dk</a>
+              </div>
+
+              <p>12 timer inden, der bliver sagt, vær så god, har kokken Sơn Phạm sat sin ingredienserne til sin Phở
+                suppe til at simre i det nye køkken på Øster Farimagsgade.</p>
+
+              <p>Her har Sàigòneer Bistro som et gastronomisk nytårsforsæt om at få københavnerne til at forelske sig i
+                Vietnam slået dørene op til et hyggeligt sted, hvor små retter, der bedst kan sammenlignes med tapas,
+                tager dig med på en smagsrejse, så snørklet, at den er taget direkte ud af en rejseguide for Ho Chi Min
+                Stien.</p>
+
+              <p>Men, hvor du måske kommer for de vietnamesiske specialiteter, er der en reel risiko for, at du kommer
+                tilbage på grund af de friske cocktails, der er specialdesignet til at passe til de små
+                tapasanretninger.</p>
+
+              <blockquote class="press-pullquote">
+                – Du kan måske godt se det lidt som en slags streetfood, bare serveret i hjemlige rammer. Det skal ikke
+                være som en restaurant, men som en følelse af at være på besøg hjemme hos nogen i Vietnam, siger Sơn
+                Phạm.
+              </blockquote>
+
+              <h3>Kontraster på en tallerken</h3>
+
+              <p>Han har boet i København i snart fem år og forsøger at tage én særlig ting fra danskerne med ind i
+                køkkenet.</p>
+
+              <p>– Jeg har lært meget om hygge, griner han.</p>
+
+              <p>I Sàigòneer Bistro forsøger han at samle kontrastfyldte retter på et bord fyldt med klassiske
+                ingredienser og traditionelle smagsnuancer.</p>
+
+              <p>– Men de fusioneres med moderne teknikker og sammensætninger og skulle gerne passe sammen med vores
+                cocktails siger Sơn Phạm.</p>
+
+              <p>Hvis vi oversætter hans begejstrede engelske korrekt, lover han, at holdet i restauranten kredser om
+                detaljer, når de tilbereder retterne fra bunden´.</p>
+
+              <blockquote class="press-pullquote">
+                – Det betyder noget for mig og for smagen, at vi tillader mad at tage den tid det tager for at opnå den
+                helt autentiske smag, siger han og tilføjer:
+                <br>– Den skulle gerne smage hjemmelavet, men som en frisk oplevelse. Både i mad og cocktails.
+              </blockquote>
+
+              <p><strong style="color:var(--gold-bright);">Hvorfor er det vigtigt for dig med de her cocktails?</strong>
+              </p>
+
+              <p>– Det er mit engelske slet ikke godt nok til at forklare, men jeg elsker, at man kan smage, når det
+                giver mening at mixe nuancerne i både smag og form. At tallerken og glas fuldender hinanden.</p>
+
+              <p>På Øster Farimagsgade fortæller Sơn Phạm, at naboerne har været ekstremt venlige og taget godt imod
+                personalet.</p>
+
+              <p>– Når jeg spørger om hjælp, så tager de sig tid til at forklare mig tingene på engelsk. København er
+                virkelig et smuk by, og man lærer meget af danskerne. Også madmæssigt. De laver noget af det bedste mad.
+                Saigon betyder for mig livets krydderi, men er på en måde et helt madland i sig selv.</p>
+            </article>
+          </div>
+
+          <div class="col-lg-5" data-reveal data-delay="140">
+            <div class="press-media-card" data-lightbox="press-photos"
+              data-caption="Køkkenchef Sơn Phạm i køkkenet hos Saigoner Bistro">
+              <img src="assets/images/bistro/chef-kitchen.jpg"
+                alt="Kokken Sơn Phạm tilbereder friske råvarer i køkkenet">
+            </div>
+
+            <div class="press-media-card" data-lightbox="press-photos"
+              data-caption="KøbenhavnLIV artikel om Saigoner Bistro">
+              <img src="assets/images/bistro/press-article.jpg"
+                alt="Avisartikel fra KøbenhavnLIV: Ny restaurant lokker med vietnamesisk tapas, men vinder dig med cocktails">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a href="index.html" aria-label="Saigoner Bistro">
+            <img src="assets/images/brand/logo-light.png" alt="Saigoner Bistro logo" class="footer-logo">
+          </a>
+          <p style="max-width:320px; font-size:0.94rem;">Autentiske vietnamesiske tapasretter, hovedretter og
+            signaturcocktails ved kartoffelrækkerne i København Ø.</p>
+          <div class="social-links" style="margin-top:20px;">
+            <a href="https://www.instagram.com/@saigonerbistro" class="social-icon" target="_blank"
+              rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.6-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.3-.1 1.6-.1 4.9-.1M12 0C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.2 1.4C1.2 2.7.8 3.4.5 4.2.2 5 .1 5.9 0 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.2.2 2.1.5 2.9.3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 2.9.5 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.2-.1 2.1-.2 2.9-.5.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.5-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.2-.2-2.1-.5-2.9-.3-.8-.7-1.5-1.4-2.2-.7-.7-1.4-1.1-2.2-1.4-.8-.3-1.7-.5-2.9-.5C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z" />
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61554125473344" class="social-icon" target="_blank"
+              rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M13.5 22v-8.8h3l.5-3.4h-3.5V7.6c0-1 .3-1.7 1.7-1.7H17V2.8c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.6v2.5H6.8v3.4h3V22h3.7z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Forside</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="take-away.html">Take Away</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h3 class="footer-heading">Find os</h3>
+          <ul class="footer-links">
+            <li>Øster Farimagsgade 12</li>
+            <li>2100 – København Ø</li>
+            <li><a href="tel:+4541142100">+45 4114 2100</a></li>
+            <li><a href="mailto:contact@saigonerbistro.dk">contact@saigonerbistro.dk</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h3 class="footer-heading">Åbningstider</h3>
+          <ul class="footer-links">
+            <li>Mandag: Lukket</li>
+            <li>Tirs - Tors: 17 - 21:30</li>
+            <li>Fre - Lør: 17 - 23</li>
+            <li>Søndag: 12 - 15:30</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; Saigoner Bistro</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=5"></script>
+</body>
+
+</html>
