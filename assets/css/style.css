@@ -541,10 +541,14 @@ p:last-child { margin-bottom: 0; }
     linear-gradient(180deg, rgba(10, 8, 7, 0.55) 0%, transparent 28%, rgba(10, 8, 7, 0.98) 100%);
 }
 
+.hero--sub .hero__bg {
+  filter: brightness(0.88) contrast(1.04) saturate(1.08);
+}
+
 .hero--sub .hero__scrim {
   background:
-    radial-gradient(ellipse at 50% 45%, rgba(10, 8, 7, 0.45) 0%, rgba(10, 8, 7, 0.88) 100%),
-    linear-gradient(180deg, rgba(10, 8, 7, 0.65) 0%, rgba(10, 8, 7, 0.98) 100%);
+    radial-gradient(ellipse at 50% 48%, rgba(10, 8, 7, 0.24) 0%, rgba(10, 8, 7, 0.62) 100%),
+    linear-gradient(180deg, rgba(10, 8, 7, 0.42) 0%, rgba(10, 8, 7, 0.14) 45%, rgba(10, 8, 7, 0.88) 100%);
 }
 
 .hero__grid {
@@ -580,6 +584,7 @@ p:last-child { margin-bottom: 0; }
   margin-left: auto;
   margin-right: auto;
   max-width: 680px;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.72);
 }
 
 /* Floating Luxury Tasting Preview Card in Hero */
