@@ -15,7 +15,7 @@
       </nav>
 
       <div class="header-actions">
-        <a href="https://live.tebi.co/ecom/reservations/662376_9d857a9c17abefe701308232e953c8c048909cb44379c7cc7f8ed5cdf0fb355d"
+        <a href="{{ $settings['booking_url'] ?? '#' }}"
           class="btn-lux btn-lux--crimson btn-lux--sm" target="_blank" rel="noopener noreferrer">Book bord</a>
         <button type="button" class="nav-toggle" data-nav-toggle aria-label="Åbn menu" aria-expanded="false">
           <span></span>
@@ -25,4 +25,3 @@
       </div>
     </div>
   </header>
-
