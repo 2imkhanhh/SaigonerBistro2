@@ -58,7 +58,7 @@ const navGroups = [
     title: 'Nội dung từng trang',
     items: [
       { label: 'Trang chủ', href: '/admin/pages/home', match: (url) => url === '/admin/pages/home' },
-      { label: 'Thực đơn (Menu)', href: '/admin/pages/menu', match: (url) => url === '/admin/pages/menu' },
+      { label: 'Menu', href: '/admin/pages/menu', match: (url) => url === '/admin/pages/menu' },
       { label: 'Take Away', href: '/admin/pages/take-away', match: (url) => url === '/admin/pages/take-away' },
       { label: 'Liên hệ (Kontakt)', href: '/admin/pages/kontakt', match: (url) => url === '/admin/pages/kontakt' },
     ],

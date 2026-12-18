@@ -267,60 +267,62 @@ const deleteGallery = async (item) => {
 </script>
 
 <template>
+
   <Head title="Quản lý Trang Menu" />
   <AdminLayout>
     <template #header>
-      <h1 class="text-lg sm:text-xl font-medium text-ink">Trang Thực đơn (Menu)</h1>
+      <h1 class="text-lg sm:text-xl font-medium text-ink">Menu</h1>
     </template>
 
     <div class="space-y-8">
       <!-- 1. SEO, Banner & CTA -->
       <form @submit.prevent="submitPage" class="bg-surface rounded-lg overflow-hidden">
         <div class="px-6 py-4 bg-obsidian border-b border-gold/15">
-          <h2 class="text-sm font-medium uppercase tracking-wider text-gold-bright">1. SEO, Banner đầu trang &amp; CTA cuối trang</h2>
+          <h2 class="text-sm font-medium uppercase tracking-wider text-gold-bright">SEO, Banner đầu trang &amp; CTA
+            cuối
+            trang</h2>
         </div>
         <div class="p-6 space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs uppercase tracking-wider text-ink-soft mb-1.5">Meta Title</label>
-              <input v-model="pageForm.blocks.seo.title" type="text" class="w-full px-3.5 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
+              <input v-model="pageForm.blocks.seo.title" type="text"
+                class="w-full px-3.5 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
             </div>
             <div>
-              <label class="block text-xs uppercase tracking-wider text-ink-soft mb-1.5">Tiêu đề Banner (hỗ trợ &lt;span class="text-gold"&gt;)</label>
-              <input v-model="pageForm.blocks.hero.title" type="text" class="w-full px-3.5 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
+              <label class="block text-xs uppercase tracking-wider text-ink-soft mb-1.5">Tiêu đề Banner</label>
+              <input v-model="pageForm.blocks.hero.title" type="text"
+                class="w-full px-3.5 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
             </div>
           </div>
           <div>
             <label class="block text-xs uppercase tracking-wider text-ink-soft mb-1.5">Meta Description</label>
-            <textarea v-model="pageForm.blocks.seo.subtitle" rows="2" class="w-full px-3.5 py-2 rounded bg-void border border-gold/20 text-sm text-ink"></textarea>
+            <textarea v-model="pageForm.blocks.seo.subtitle" rows="2"
+              class="w-full px-3.5 py-2 rounded bg-void border border-gold/20 text-sm text-ink"></textarea>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs uppercase tracking-wider text-ink-soft mb-1.5">Tiêu đề khối Bento Gallery</label>
-              <input v-model="pageForm.blocks.hero.subtitle" type="text" class="w-full px-3.5 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
+              <label class="block text-xs uppercase tracking-wider text-ink-soft mb-1.5">Tiêu đề khối Bento
+                Gallery</label>
+              <input v-model="pageForm.blocks.hero.subtitle" type="text"
+                class="w-full px-3.5 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
             </div>
             <div>
               <label class="block text-xs uppercase tracking-wider text-ink-soft mb-1.5">Tiêu đề CTA cuối trang</label>
-              <input v-model="pageForm.blocks.cta_finale.title" type="text" class="w-full px-3.5 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
+              <input v-model="pageForm.blocks.cta_finale.title" type="text"
+                class="w-full px-3.5 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
             </div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <ImageUploadField
-              label="Ảnh nền Banner Menu"
-              :preview-url="b.hero?.image_url"
-              :file="pageForm.files.hero_image"
-              @update:file="pageForm.files.hero_image = $event"
-            />
-            <ImageUploadField
-              label="Ảnh nền CTA cuối trang"
-              :preview-url="b.cta_finale?.image_url"
-              :file="pageForm.files.cta_finale_image"
-              @update:file="pageForm.files.cta_finale_image = $event"
-            />
+            <ImageUploadField label="Ảnh nền Banner Menu" :preview-url="b.hero?.image_url"
+              :file="pageForm.files.hero_image" @update:file="pageForm.files.hero_image = $event" />
+            <ImageUploadField label="Ảnh nền CTA cuối trang" :preview-url="b.cta_finale?.image_url"
+              :file="pageForm.files.cta_finale_image" @update:file="pageForm.files.cta_finale_image = $event" />
           </div>
         </div>
         <div class="px-6 py-4 bg-obsidian border-t border-gold/15 flex justify-end">
-          <button type="submit" :disabled="pageForm.processing" class="px-5 py-2 rounded bg-gold hover:bg-gold-bright text-void text-xs font-semibold uppercase tracking-wider">
+          <button type="submit" :disabled="pageForm.processing"
+            class="px-5 py-2 rounded bg-gold hover:bg-gold-bright text-void text-xs font-semibold uppercase tracking-wider">
             {{ pageForm.processing ? 'Đang lưu...' : 'Lưu SEO & Banner' }}
           </button>
         </div>
@@ -329,16 +331,10 @@ const deleteGallery = async (item) => {
       <!-- 2. Menu Sections, Groups & Items -->
       <section class="space-y-4">
         <div class="flex flex-wrap gap-2">
-          <button
-            v-for="sec in sections"
-            :key="sec.id"
-            @click="activeSectionId = sec.id"
-            type="button"
-            class="px-3.5 py-2 rounded-md text-xs font-semibold uppercase tracking-wider transition"
-            :class="activeSectionId === sec.id
+          <button v-for="sec in sections" :key="sec.id" @click="activeSectionId = sec.id" type="button"
+            class="px-3.5 py-2 rounded-md text-xs font-semibold uppercase tracking-wider transition" :class="activeSectionId === sec.id
               ? 'bg-gold text-void'
-              : 'bg-surface text-ink-soft hover:text-ink'"
-          >
+              : 'bg-surface text-ink-soft hover:text-ink'">
             {{ sec.title }}
           </button>
         </div>
@@ -346,54 +342,68 @@ const deleteGallery = async (item) => {
         <div v-for="sec in sections" :key="sec.id" v-show="activeSectionId === sec.id" class="space-y-5">
           <div class="bg-surface rounded-lg p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 class="text-base font-semibold text-gold-bright">2. {{ sec.title }}</h2>
+              <h2 class="text-base font-semibold text-gold-bright">{{ sec.title }}</h2>
               <p class="text-xs text-ink-muted mt-0.5">
                 Tab: <span class="text-ink-soft">{{ sec.tab_key }}</span>
-                <span v-if="sec.badge_price"> · Giá gói: <strong class="text-gold-bright">{{ sec.badge_price }}</strong></span>
+                <span v-if="sec.badge_price"> · Giá gói: <strong class="text-gold-bright">{{ sec.badge_price
+                }}</strong></span>
                 <span v-if="sec.header_note"> · Ghi chú: <span class="text-ink-soft">{{ sec.header_note }}</span></span>
               </p>
             </div>
             <div class="flex items-center gap-2">
-              <button @click="openEditSection(sec)" type="button" class="px-3.5 py-1.5 rounded bg-elevated hover:bg-gold/15 text-xs font-medium text-gold-bright">
+              <button @click="openEditSection(sec)" type="button"
+                class="px-3.5 py-1.5 rounded bg-elevated hover:bg-gold/15 text-xs font-medium text-gold-bright">
                 Sửa thông tin mục
               </button>
-              <button @click="openAddGroup(sec)" type="button" class="px-3.5 py-1.5 rounded bg-gold hover:bg-gold-bright text-void text-xs font-semibold">
+              <button @click="openAddGroup(sec)" type="button"
+                class="px-3.5 py-1.5 rounded bg-gold hover:bg-gold-bright text-void text-xs font-semibold">
                 + Thêm nhóm món
               </button>
             </div>
           </div>
 
           <div v-for="group in sec.groups" :key="group.id" class="bg-surface rounded-lg overflow-hidden">
-            <div class="px-5 py-3.5 bg-obsidian border-b border-gold/15 flex flex-wrap items-center justify-between gap-2">
+            <div
+              class="px-5 py-3.5 bg-obsidian border-b border-gold/15 flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-3">
-                <h3 class="text-xs font-semibold uppercase tracking-wider text-gold-bright">{{ group.name || 'Danh sách món' }}</h3>
-                <button @click="openEditGroup(group)" type="button" class="text-[11px] text-ink-muted hover:text-gold-bright">Sửa nhóm</button>
-                <button @click="deleteGroup(group)" type="button" class="text-[11px] text-ink-muted hover:text-crimson-bright">Xóa nhóm</button>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-gold-bright">
+                  {{ group.name || 'Danh sách món' }}
+                </h3>
+                <button @click="openEditGroup(group)" type="button"
+                  class="text-[11px] text-ink-muted hover:text-gold-bright">Sửa nhóm</button>
+                <button @click="deleteGroup(group)" type="button"
+                  class="text-[11px] text-ink-muted hover:text-crimson-bright">Xóa nhóm</button>
               </div>
-              <button @click="openAddItem(group)" type="button" class="px-3 py-1.5 rounded bg-gold hover:bg-gold-bright text-void text-xs font-semibold">
+              <button @click="openAddItem(group)" type="button"
+                class="px-3 py-1.5 rounded bg-gold hover:bg-gold-bright text-void text-xs font-semibold">
                 + Thêm món
               </button>
             </div>
 
             <div class="divide-y divide-gold/10">
-              <div v-for="item in group.items" :key="item.id" class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div v-for="item in group.items" :key="item.id"
+                class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-2.5">
                     <span class="font-medium text-ink" :class="{ 'line-through opacity-50': !item.is_available }">
                       {{ item.name || '(Chỉ có mô tả)' }}
                     </span>
                     <span v-if="item.price" class="text-sm font-semibold text-gold-bright">{{ item.price }}</span>
-                    <span v-if="!item.is_available" class="text-[11px] px-2 py-0.5 rounded bg-void text-ink-muted border border-gold/10">Đã ẩn</span>
+                    <span v-if="!item.is_available"
+                      class="text-[11px] px-2 py-0.5 rounded bg-void text-ink-muted border border-gold/10">Đã ẩn</span>
                   </div>
                   <p v-if="item.description" class="text-xs text-ink-muted mt-0.5">{{ item.description }}</p>
                 </div>
 
                 <div class="flex items-center gap-2 shrink-0">
-                  <button @click="toggleAvailable(item)" type="button" class="px-2.5 py-1 rounded text-xs border" :class="item.is_available ? 'border-gold/35 text-gold-bright' : 'border-gold/10 text-ink-muted'">
+                  <button @click="toggleAvailable(item)" type="button" class="px-2.5 py-1 rounded text-xs border"
+                    :class="item.is_available ? 'border-gold/35 text-gold-bright' : 'border-gold/10 text-ink-muted'">
                     {{ item.is_available ? 'Đang bán' : 'Đang ẩn' }}
                   </button>
-                  <button @click="openEditItem(item)" type="button" class="px-2.5 py-1 rounded text-xs bg-elevated text-ink-soft hover:text-ink">Sửa</button>
-                  <button @click="deleteItem(item)" type="button" class="px-2.5 py-1 rounded text-xs text-ink-muted hover:text-crimson-bright">Xóa</button>
+                  <button @click="openEditItem(item)" type="button"
+                    class="px-2.5 py-1 rounded text-xs bg-elevated text-ink-soft hover:text-ink">Sửa</button>
+                  <button @click="deleteItem(item)" type="button"
+                    class="px-2.5 py-1 rounded text-xs text-ink-muted hover:text-crimson-bright">Xóa</button>
                 </div>
               </div>
             </div>
@@ -405,9 +415,11 @@ const deleteGallery = async (item) => {
       <section class="bg-surface rounded-lg overflow-hidden">
         <div class="px-6 py-4 bg-obsidian border-b border-gold/15 flex items-center justify-between">
           <div>
-            <h2 class="text-sm font-medium uppercase tracking-wider text-gold-bright">3. Thư viện ảnh Bento (Trang Menu)</h2>
+            <h2 class="text-sm font-medium uppercase tracking-wider text-gold-bright">Thư viện ảnh Bento (Trang Menu)
+            </h2>
           </div>
-          <button @click="openCreateGallery" type="button" class="px-3.5 py-1.5 rounded bg-gold hover:bg-gold-bright text-void text-xs font-semibold">
+          <button @click="openCreateGallery" type="button"
+            class="px-3.5 py-1.5 rounded bg-gold hover:bg-gold-bright text-void text-xs font-semibold">
             + Thêm ảnh
           </button>
         </div>
@@ -422,8 +434,10 @@ const deleteGallery = async (item) => {
                 <div class="text-[11px] text-ink-muted truncate">{{ item.subtitle }}</div>
               </div>
               <div class="flex gap-2 shrink-0 text-xs">
-                <button @click="openEditGallery(item)" type="button" class="text-gold-bright hover:underline">Sửa</button>
-                <button @click="deleteGallery(item)" type="button" class="text-ink-muted hover:text-crimson-bright">Xóa</button>
+                <button @click="openEditGallery(item)" type="button"
+                  class="text-gold-bright hover:underline">Sửa</button>
+                <button @click="deleteGallery(item)" type="button"
+                  class="text-ink-muted hover:text-crimson-bright">Xóa</button>
               </div>
             </div>
           </div>
@@ -432,113 +446,152 @@ const deleteGallery = async (item) => {
     </div>
 
     <!-- Modals (Section, Group, Item, Gallery) -->
-    <div v-if="editingSection" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" @click.self="editingSection = null">
+    <div v-if="editingSection" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+      @click.self="editingSection = null">
       <div class="bg-surface rounded-lg w-full max-w-lg overflow-hidden shadow-2xl">
         <div class="px-6 py-4 bg-obsidian border-b border-gold/15 flex items-center justify-between">
           <h3 class="text-base font-semibold text-gold-bright">Chỉnh sửa mục thực đơn</h3>
-          <button type="button" @click="editingSection = null" class="text-ink-muted hover:text-ink text-2xl leading-none">&times;</button>
+          <button type="button" @click="editingSection = null"
+            class="text-ink-muted hover:text-ink text-2xl leading-none">&times;</button>
         </div>
         <form @submit.prevent="submitSection" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
           <div>
             <label class="block text-xs uppercase tracking-wider text-ink-soft mb-1">Tiêu đề mục</label>
-            <input v-model="sectionForm.title" required type="text" class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
+            <input v-model="sectionForm.title" required type="text"
+              class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs uppercase tracking-wider text-ink-soft mb-1">Giá gói</label>
-              <input v-model="sectionForm.badge_price" type="text" class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
+              <input v-model="sectionForm.badge_price" type="text"
+                class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
             </div>
             <div>
               <label class="block text-xs uppercase tracking-wider text-ink-soft mb-1">Ghi chú</label>
-              <input v-model="sectionForm.header_note" type="text" class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
+              <input v-model="sectionForm.header_note" type="text"
+                class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
             </div>
           </div>
           <div v-if="sectionForm.extra_data?.wine_pairing" class="p-3.5 rounded bg-void space-y-2">
             <div class="text-xs font-semibold uppercase tracking-wider text-gold-bright">Wine Menu Pairing</div>
-            <div v-for="(opt, idx) in sectionForm.extra_data.wine_pairing.options" :key="idx" class="grid grid-cols-2 gap-2">
-              <input v-model="opt.label" type="text" class="px-2.5 py-1.5 rounded bg-surface border border-gold/20 text-xs text-ink" />
-              <input v-model="opt.price" type="text" class="px-2.5 py-1.5 rounded bg-surface border border-gold/20 text-xs text-ink" />
+            <div v-for="(opt, idx) in sectionForm.extra_data.wine_pairing.options" :key="idx"
+              class="grid grid-cols-2 gap-2">
+              <input v-model="opt.label" type="text"
+                class="px-2.5 py-1.5 rounded bg-surface border border-gold/20 text-xs text-ink" />
+              <input v-model="opt.price" type="text"
+                class="px-2.5 py-1.5 rounded bg-surface border border-gold/20 text-xs text-ink" />
             </div>
           </div>
           <div v-if="editingSection.side_image_path" class="space-y-3 pt-2 border-t border-gold/15">
-            <input v-model="sectionForm.side_caption_title" placeholder="Tiêu đề ảnh bên cạnh" type="text" class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
-            <input v-model="sectionForm.side_caption_text" placeholder="Mô tả ảnh bên cạnh" type="text" class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
-            <input @change="sectionForm.side_image = $event.target.files[0]" type="file" accept="image/*" class="text-xs text-ink-soft" />
+            <input v-model="sectionForm.side_caption_title" placeholder="Tiêu đề ảnh bên cạnh" type="text"
+              class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
+            <input v-model="sectionForm.side_caption_text" placeholder="Mô tả ảnh bên cạnh" type="text"
+              class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
+            <input @change="sectionForm.side_image = $event.target.files[0]" type="file" accept="image/*"
+              class="text-xs text-ink-soft" />
           </div>
           <div class="flex justify-end gap-2 pt-2">
-            <button @click="editingSection = null" type="button" class="px-4 py-2 rounded bg-elevated text-ink-soft text-xs">Hủy</button>
-            <button type="submit" :disabled="sectionForm.processing" class="px-4 py-2 rounded bg-gold text-void text-xs font-semibold uppercase">Lưu mục</button>
+            <button @click="editingSection = null" type="button"
+              class="px-4 py-2 rounded bg-elevated text-ink-soft text-xs">Hủy</button>
+            <button type="submit" :disabled="sectionForm.processing"
+              class="px-4 py-2 rounded bg-gold text-void text-xs font-semibold uppercase">Lưu mục</button>
           </div>
         </form>
       </div>
     </div>
 
-    <div v-if="editingGroup || addingGroupToSectionId" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" @click.self="editingGroup = null; addingGroupToSectionId = null">
+    <div v-if="editingGroup || addingGroupToSectionId"
+      class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+      @click.self="editingGroup = null; addingGroupToSectionId = null">
       <div class="bg-surface rounded-lg w-full max-w-md overflow-hidden shadow-2xl">
         <div class="px-6 py-4 bg-obsidian border-b border-gold/15 flex items-center justify-between">
-          <h3 class="text-base font-semibold text-gold-bright">{{ editingGroup ? 'Sửa nhóm món' : 'Thêm nhóm món' }}</h3>
-          <button type="button" @click="editingGroup = null; addingGroupToSectionId = null" class="text-ink-muted hover:text-ink text-2xl leading-none">&times;</button>
+          <h3 class="text-base font-semibold text-gold-bright">{{ editingGroup ? 'Sửa nhóm món' : 'Thêm nhóm món' }}
+          </h3>
+          <button type="button" @click="editingGroup = null; addingGroupToSectionId = null"
+            class="text-ink-muted hover:text-ink text-2xl leading-none">&times;</button>
         </div>
         <form @submit.prevent="submitGroup" class="p-6 space-y-4">
-          <input v-model="groupForm.name" placeholder="Tên nhóm" type="text" class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
+          <input v-model="groupForm.name" placeholder="Tên nhóm" type="text"
+            class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
           <div class="grid grid-cols-2 gap-3">
-            <select v-model="groupForm.column_position" class="px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink">
+            <select v-model="groupForm.column_position"
+              class="px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink">
               <option value="full">Toàn chiều rộng</option>
               <option value="left">Cột trái</option>
               <option value="right">Cột phải</option>
             </select>
-            <input v-model.number="groupForm.sort_order" type="number" min="0" class="px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
+            <input v-model.number="groupForm.sort_order" type="number" min="0"
+              class="px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
           </div>
           <div class="flex justify-end gap-2">
-            <button @click="editingGroup = null; addingGroupToSectionId = null" type="button" class="px-4 py-2 rounded bg-elevated text-ink-soft text-xs">Hủy</button>
-            <button type="submit" :disabled="groupForm.processing" class="px-4 py-2 rounded bg-gold text-void text-xs font-semibold uppercase">Lưu nhóm</button>
+            <button @click="editingGroup = null; addingGroupToSectionId = null" type="button"
+              class="px-4 py-2 rounded bg-elevated text-ink-soft text-xs">Hủy</button>
+            <button type="submit" :disabled="groupForm.processing"
+              class="px-4 py-2 rounded bg-gold text-void text-xs font-semibold uppercase">Lưu nhóm</button>
           </div>
         </form>
       </div>
     </div>
 
-    <div v-if="editingItem || addingToGroupId" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" @click.self="editingItem = null; addingToGroupId = null">
+    <div v-if="editingItem || addingToGroupId"
+      class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+      @click.self="editingItem = null; addingToGroupId = null">
       <div class="bg-surface rounded-lg w-full max-w-lg overflow-hidden shadow-2xl">
         <div class="px-6 py-4 bg-obsidian border-b border-gold/15 flex items-center justify-between">
           <h3 class="text-base font-semibold text-gold-bright">{{ editingItem ? 'Sửa món' : 'Thêm món mới' }}</h3>
-          <button type="button" @click="editingItem = null; addingToGroupId = null" class="text-ink-muted hover:text-ink text-2xl leading-none">&times;</button>
+          <button type="button" @click="editingItem = null; addingToGroupId = null"
+            class="text-ink-muted hover:text-ink text-2xl leading-none">&times;</button>
         </div>
         <form @submit.prevent="submitItem" class="p-6 space-y-4">
-          <input v-model="itemForm.name" placeholder="Tên món" type="text" class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
+          <input v-model="itemForm.name" placeholder="Tên món" type="text"
+            class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
           <div class="grid grid-cols-2 gap-3">
-            <input v-model="itemForm.price" placeholder="Giá (VD: 75 kr)" type="text" class="px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
-            <input v-model.number="itemForm.sort_order" type="number" min="0" class="px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
+            <input v-model="itemForm.price" placeholder="Giá (VD: 75 kr)" type="text"
+              class="px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
+            <input v-model.number="itemForm.sort_order" type="number" min="0"
+              class="px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
           </div>
-          <textarea v-model="itemForm.description" placeholder="Mô tả" rows="3" class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink"></textarea>
+          <textarea v-model="itemForm.description" placeholder="Mô tả" rows="3"
+            class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink"></textarea>
           <label class="flex items-center gap-2 text-sm text-ink-soft">
             <input v-model="itemForm.is_available" type="checkbox" class="accent-gold" /> Hiển thị trên website
           </label>
           <div class="flex justify-end gap-2">
-            <button @click="editingItem = null; addingToGroupId = null" type="button" class="px-4 py-2 rounded bg-elevated text-ink-soft text-xs">Hủy</button>
-            <button type="submit" :disabled="itemForm.processing" class="px-4 py-2 rounded bg-gold text-void text-xs font-semibold uppercase">Lưu món</button>
+            <button @click="editingItem = null; addingToGroupId = null" type="button"
+              class="px-4 py-2 rounded bg-elevated text-ink-soft text-xs">Hủy</button>
+            <button type="submit" :disabled="itemForm.processing"
+              class="px-4 py-2 rounded bg-gold text-void text-xs font-semibold uppercase">Lưu món</button>
           </div>
         </form>
       </div>
     </div>
 
-    <div v-if="galleryModal" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" @click.self="galleryModal = false">
+    <div v-if="galleryModal" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+      @click.self="galleryModal = false">
       <div class="bg-surface rounded-lg w-full max-w-md overflow-hidden shadow-2xl">
         <div class="px-6 py-4 bg-obsidian border-b border-gold/15 flex items-center justify-between">
-          <h3 class="text-base font-semibold text-gold-bright">{{ editingGallery ? 'Sửa ảnh Bento' : 'Thêm ảnh Bento' }}</h3>
-          <button type="button" @click="galleryModal = false" class="text-ink-muted hover:text-ink text-2xl leading-none">&times;</button>
+          <h3 class="text-base font-semibold text-gold-bright">{{ editingGallery ? 'Sửa ảnh Bento' : 'Thêm ảnh Bento' }}
+          </h3>
+          <button type="button" @click="galleryModal = false"
+            class="text-ink-muted hover:text-ink text-2xl leading-none">&times;</button>
         </div>
         <form @submit.prevent="submitGallery" class="p-6 space-y-4">
-          <input v-model="galleryForm.title" placeholder="Tiêu đề" type="text" class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
-          <input v-model="galleryForm.subtitle" placeholder="Phụ đề" type="text" class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
-          <input v-model="galleryForm.caption" placeholder="Caption (Lightbox)" type="text" class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
-          <input @change="galleryForm.image = $event.target.files[0]" type="file" accept="image/*" :required="!editingGallery" class="text-xs text-ink-soft" />
+          <input v-model="galleryForm.title" placeholder="Tiêu đề" type="text"
+            class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
+          <input v-model="galleryForm.subtitle" placeholder="Phụ đề" type="text"
+            class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
+          <input v-model="galleryForm.caption" placeholder="Caption (Lightbox)" type="text"
+            class="w-full px-3 py-2 rounded bg-void border border-gold/20 text-sm text-ink" />
+          <input @change="galleryForm.image = $event.target.files[0]" type="file" accept="image/*"
+            :required="!editingGallery" class="text-xs text-ink-soft" />
           <div class="flex justify-end gap-2">
-            <button @click="galleryModal = false" type="button" class="px-4 py-2 rounded bg-elevated text-ink-soft text-xs">Hủy</button>
-            <button type="submit" :disabled="galleryForm.processing" class="px-4 py-2 rounded bg-gold text-void text-xs font-semibold uppercase">Lưu</button>
+            <button @click="galleryModal = false" type="button"
+              class="px-4 py-2 rounded bg-elevated text-ink-soft text-xs">Hủy</button>
+            <button type="submit" :disabled="galleryForm.processing"
+              class="px-4 py-2 rounded bg-gold text-void text-xs font-semibold uppercase">Lưu</button>
           </div>
         </form>
       </div>
     </div>
   </AdminLayout>
 </template>
-
