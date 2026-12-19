@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\MenuCategory;
 use App\Models\MenuGroup;
 use App\Models\MenuItem;
 use App\Models\MenuSection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -24,6 +26,82 @@ class MenuController extends Controller
         return Inertia::render('Menu/Index', [
             'sections' => $sections,
         ]);
+    }
+
+    public function storeCategory(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'sort_order' => ['integer', 'min:0'],
+            'is_active' => ['boolean'],
+        ]);
+
+        $baseSlug = Str::slug($data['name']) ?: 'category';
+        $slug = $baseSlug;
+        $counter = 2;
+        while (MenuCategory::where('slug', $slug)->exists()) {
+            $slug = $baseSlug . '-' . $counter++;
+        }
+
+        MenuCategory::create([
+            'slug' => $slug,
+            'name' => $data['name'],
+            'sort_order' => $data['sort_order'] ?? (MenuCategory::max('sort_order') + 1),
+            'is_active' => $data['is_active'] ?? true,
+        ]);
+
+        return back()->with('success', 'Đã thêm danh mục lớn mới.');
+    }
+
+    public function updateCategory(Request $request, MenuCategory $category): RedirectResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'sort_order' => ['integer', 'min:0'],
+            'is_active' => ['boolean'],
+        ]);
+
+        $category->update($data);
+
+        return back()->with('success', 'Đã cập nhật danh mục lớn.');
+    }
+
+    public function destroyCategory(MenuCategory $category): RedirectResponse
+    {
+        MenuSection::where('tab_key', $category->slug)->delete();
+        $category->delete();
+
+        return back()->with('success', 'Đã xóa danh mục lớn.');
+    }
+
+    public function storeSection(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'tab_key' => ['required', 'string', 'max:120'],
+            'title' => ['required', 'string', 'max:255'],
+            'badge_price' => ['nullable', 'string', 'max:60'],
+            'column_span' => ['integer', 'in:6,8,12'],
+            'sort_order' => ['integer', 'min:0'],
+            'is_active' => ['boolean'],
+        ]);
+
+        MenuSection::create([
+            'tab_key' => $data['tab_key'],
+            'title' => $data['title'],
+            'badge_price' => $data['badge_price'] ?? null,
+            'column_span' => $data['column_span'] ?? 6,
+            'sort_order' => $data['sort_order'] ?? (MenuSection::max('sort_order') + 1),
+            'is_active' => $data['is_active'] ?? true,
+        ]);
+
+        return back()->with('success', 'Đã thêm mục thực đơn mới.');
+    }
+
+    public function destroySection(MenuSection $section): RedirectResponse
+    {
+        $section->delete();
+
+        return back()->with('success', 'Đã xóa mục thực đơn.');
     }
 
     public function updateSection(Request $request, MenuSection $section): RedirectResponse

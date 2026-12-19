@@ -4,6 +4,7 @@ namespace App\Http\Controllers\PublicSite;
 
 use App\Http\Controllers\Controller;
 use App\Models\GalleryItem;
+use App\Models\MenuCategory;
 use App\Models\MenuSection;
 use App\Models\PageBlock;
 use Illuminate\View\View;
@@ -16,6 +17,11 @@ class MenuController extends Controller
             ->where('page_slug', 'menu')
             ->get()
             ->keyBy('block_key');
+
+        $categories = MenuCategory::query()
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->get();
 
         $sectionsByTab = MenuSection::query()
             ->where('is_active', true)
@@ -38,7 +44,7 @@ class MenuController extends Controller
             ->orderBy('sort_order')
             ->get();
 
-        return view('public.menu', compact('blocks', 'sectionsByTab', 'galleryItems', 'printedMenuImages'));
+        return view('public.menu', compact('blocks', 'categories', 'sectionsByTab', 'galleryItems', 'printedMenuImages'));
     }
 }
 

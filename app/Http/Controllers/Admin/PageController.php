@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\GalleryItem;
+use App\Models\MenuCategory;
 use App\Models\MenuSection;
 use App\Models\PageBlock;
 use App\Models\Review;
@@ -52,6 +53,10 @@ class PageController extends Controller
             ->get()
             ->keyBy('block_key');
 
+        $categories = MenuCategory::query()
+            ->orderBy('sort_order')
+            ->get();
+
         $sections = MenuSection::query()
             ->orderBy('sort_order')
             ->with(['groups.items' => fn ($q) => $q->orderBy('sort_order')])
@@ -69,6 +74,7 @@ class PageController extends Controller
 
         return Inertia::render('Pages/Menu', [
             'blocks' => $blocks,
+            'categories' => $categories,
             'sections' => $sections,
             'galleryItems' => $galleryItems,
             'printedMenuImages' => $printedMenuImages,

@@ -33,7 +33,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Menu management
         Route::get('/menu', [AdminMenuController::class, 'index'])->name('menu.index');
+        Route::post('/menu/categories', [AdminMenuController::class, 'storeCategory'])->name('menu.categories.store');
+        Route::put('/menu/categories/{category}', [AdminMenuController::class, 'updateCategory'])->name('menu.categories.update');
+        Route::delete('/menu/categories/{category}', [AdminMenuController::class, 'destroyCategory'])->name('menu.categories.destroy');
+        Route::post('/menu/sections', [AdminMenuController::class, 'storeSection'])->name('menu.sections.store');
         Route::put('/menu/sections/{section}', [AdminMenuController::class, 'updateSection'])->name('menu.sections.update');
+        Route::delete('/menu/sections/{section}', [AdminMenuController::class, 'destroySection'])->name('menu.sections.destroy');
         Route::post('/menu/groups', [AdminMenuController::class, 'storeGroup'])->name('menu.groups.store');
         Route::put('/menu/groups/{group}', [AdminMenuController::class, 'updateGroup'])->name('menu.groups.update');
         Route::delete('/menu/groups/{group}', [AdminMenuController::class, 'destroyGroup'])->name('menu.groups.destroy');

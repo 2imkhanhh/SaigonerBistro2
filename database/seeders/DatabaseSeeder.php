@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             SiteSettingSeeder::class,
             OpeningHourSeeder::class,
+            MenuCategorySeeder::class,
             MenuSeeder::class,
             GallerySeeder::class,
             ReviewSeeder::class,
