@@ -28,13 +28,15 @@
         <div class="menu-tabs" role="tablist" aria-label="Menukategorier">
           <button type="button" class="menu-tab is-active" data-menu-tab="all" role="tab" aria-selected="true">Alle
             Menuer</button>
-          <button type="button" class="menu-tab" data-menu-tab="tasting" role="tab" aria-selected="false">Tasting &amp;
+          <button type="button" class="menu-tab" data-menu-tab="tasting" role="tab" aria-selected="false">Christmas &amp;
             Tapas</button>
           <button type="button" class="menu-tab" data-menu-tab="alacarte" role="tab" aria-selected="false">À la
             Carte</button>
           <button type="button" class="menu-tab" data-menu-tab="cocktails" role="tab"
-            aria-selected="false">Cocktails</button>
+            aria-selected="false">Cocktails &amp; Drinks</button>
           <button type="button" class="menu-tab" data-menu-tab="wine" role="tab" aria-selected="false">Vine</button>
+          <button type="button" class="menu-tab" data-menu-tab="printed" role="tab" aria-selected="false">Menukort
+            (Billeder)</button>
         </div>
       </div>
     </div>
@@ -193,6 +195,32 @@
           </div>
           @endif
         @endforeach
+
+        <!-- PRINTED MENU IMAGES -->
+        @if($printedMenuImages->isNotEmpty())
+        <div class="menu-panel is-hidden" data-menu-panel="printed">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; margin-bottom:28px;">
+            <div>
+              <h2 style="margin-bottom:4px;">Menukort</h2>
+              <p style="margin-bottom:0; font-size:0.95rem;">Klik på en side for at se i fuld størrelse, eller download hele menukortet som PDF.</p>
+            </div>
+            <a href="{{ asset('assets/images/Menu-Saigoner-orginal-white.pdf') }}" target="_blank" rel="noopener noreferrer"
+              class="btn-lux btn-lux--gold btn-lux--sm">Download PDF</a>
+          </div>
+
+          <div class="row g-4">
+            @foreach($printedMenuImages as $menuImg)
+            <div class="col-md-6">
+              <div class="folio-sheet" style="padding:14px; cursor:pointer;" data-lightbox="printed-menu"
+                data-caption="{{ $menuImg->caption ?? $menuImg->title }}">
+                <img src="{{ $menuImg->image_url }}" alt="{{ $menuImg->alt_text ?? $menuImg->title }}"
+                  style="width:100%; height:auto; border-radius:4px; display:block;" loading="lazy">
+              </div>
+            </div>
+            @endforeach
+          </div>
+        </div>
+        @endif
 
       </div>
     </section>

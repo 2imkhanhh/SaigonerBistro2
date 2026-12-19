@@ -160,6 +160,52 @@ class GallerySeeder extends Seeder
                 'sort_order' => 2,
                 'is_active' => true,
             ],
+
+            // Printed Menu Pages (4 pages from Menu-Saigoner-orginal-white.pdf)
+            [
+                'placement' => 'menu_printed',
+                'title' => 'Menukort — Side 1',
+                'subtitle' => 'Velkomst & Drinks',
+                'caption' => 'Saigoner Bistro Menukort — Side 1 (Drinks & Velkomst)',
+                'image_path' => 'assets/images/menu/menu-page-1.jpg',
+                'alt_text' => 'Saigoner Bistro Menukort Side 1',
+                'card_size' => 'portrait',
+                'sort_order' => 1,
+                'is_active' => true,
+            ],
+            [
+                'placement' => 'menu_printed',
+                'title' => 'Menukort — Side 2',
+                'subtitle' => 'Christmas Menu & Wine Menu',
+                'caption' => 'Saigoner Bistro Menukort — Side 2 (Christmas Menu & Wine Menu)',
+                'image_path' => 'assets/images/menu/menu-page-2.jpg',
+                'alt_text' => 'Saigoner Bistro Menukort Side 2',
+                'card_size' => 'portrait',
+                'sort_order' => 2,
+                'is_active' => true,
+            ],
+            [
+                'placement' => 'menu_printed',
+                'title' => 'Menukort — Side 3',
+                'subtitle' => 'Cocktail Menu & Tapas Menu',
+                'caption' => 'Saigoner Bistro Menukort — Side 3 (Cocktail Menu & Tapas Menu)',
+                'image_path' => 'assets/images/menu/menu-page-3.jpg',
+                'alt_text' => 'Saigoner Bistro Menukort Side 3',
+                'card_size' => 'portrait',
+                'sort_order' => 3,
+                'is_active' => true,
+            ],
+            [
+                'placement' => 'menu_printed',
+                'title' => 'Menukort — Side 4',
+                'subtitle' => 'À la Carte & Dessert',
+                'caption' => 'Saigoner Bistro Menukort — Side 4 (À la Carte & Dessert)',
+                'image_path' => 'assets/images/menu/menu-page-4.jpg',
+                'alt_text' => 'Saigoner Bistro Menukort Side 4',
+                'card_size' => 'portrait',
+                'sort_order' => 4,
+                'is_active' => true,
+            ],
         ];
 
         foreach ($items as $item) {

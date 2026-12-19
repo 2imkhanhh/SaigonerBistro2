@@ -22,7 +22,7 @@ class GalleryController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'placement' => ['required', 'in:home_bento,menu_bento,press'],
+            'placement' => ['required', 'in:home_bento,menu_bento,menu_printed,press'],
             'title' => ['nullable', 'string', 'max:255'],
             'subtitle' => ['nullable', 'string', 'max:255'],
             'caption' => ['nullable', 'string', 'max:500'],
@@ -53,7 +53,7 @@ class GalleryController extends Controller
     public function update(Request $request, GalleryItem $gallery): RedirectResponse
     {
         $data = $request->validate([
-            'placement' => ['required', 'in:home_bento,menu_bento,press'],
+            'placement' => ['required', 'in:home_bento,menu_bento,menu_printed,press'],
             'title' => ['nullable', 'string', 'max:255'],
             'subtitle' => ['nullable', 'string', 'max:255'],
             'caption' => ['nullable', 'string', 'max:500'],

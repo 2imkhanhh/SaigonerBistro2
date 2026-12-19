@@ -26,8 +26,8 @@ class PageBlockSeeder extends Seeder
                 'meta' => [
                     'spotlight_image' => 'assets/images/dishes/grilled-scallop.jpg',
                     'spotlight_items' => [
-                        ['name' => 'Tasting Menu', 'price' => '495,-'],
-                        ['name' => 'Tapas Menu', 'price' => '275,-'],
+                        ['name' => 'Christmas Menu', 'price' => '550,-'],
+                        ['name' => 'Tapas Menu', 'price' => '335,-'],
                     ],
                 ],
             ],

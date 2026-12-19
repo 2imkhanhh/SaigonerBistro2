@@ -32,7 +32,13 @@ class MenuController extends Controller
             ->orderBy('sort_order')
             ->get();
 
-        return view('public.menu', compact('blocks', 'sectionsByTab', 'galleryItems'));
+        $printedMenuImages = GalleryItem::query()
+            ->where('placement', 'menu_printed')
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->get();
+
+        return view('public.menu', compact('blocks', 'sectionsByTab', 'galleryItems', 'printedMenuImages'));
     }
 }
 

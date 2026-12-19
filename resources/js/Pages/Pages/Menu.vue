@@ -11,6 +11,7 @@ const props = defineProps({
   blocks: Object,
   sections: Array,
   galleryItems: Array,
+  printedMenuImages: Array,
 });
 
 const b = props.blocks || {};
@@ -221,13 +222,14 @@ const galleryForm = useForm({
   image: null,
 });
 
-const openCreateGallery = () => {
+const openCreateGallery = (placement = 'menu_bento') => {
   editingGallery.value = null;
   galleryForm.reset();
   galleryForm._method = 'post';
-  galleryForm.placement = 'menu_bento';
+  galleryForm.placement = placement;
   galleryForm.card_size = 'portrait';
-  galleryForm.sort_order = (props.galleryItems?.length ?? 0) + 1;
+  const count = placement === 'menu_printed' ? (props.printedMenuImages?.length ?? 0) : (props.galleryItems?.length ?? 0);
+  galleryForm.sort_order = count + 1;
   galleryForm.is_active = true;
   galleryModal.value = true;
 };
@@ -235,7 +237,7 @@ const openCreateGallery = () => {
 const openEditGallery = (item) => {
   editingGallery.value = item;
   galleryForm._method = 'put';
-  galleryForm.placement = 'menu_bento';
+  galleryForm.placement = item.placement || 'menu_bento';
   galleryForm.title = item.title ?? '';
   galleryForm.subtitle = item.subtitle ?? '';
   galleryForm.caption = item.caption ?? '';
@@ -418,7 +420,7 @@ const deleteGallery = async (item) => {
             <h2 class="text-sm font-medium uppercase tracking-wider text-gold-bright">Thư viện ảnh Bento (Trang Menu)
             </h2>
           </div>
-          <button @click="openCreateGallery" type="button"
+          <button @click="openCreateGallery('menu_bento')" type="button"
             class="px-3.5 py-1.5 rounded bg-gold hover:bg-gold-bright text-void text-xs font-semibold">
             + Thêm ảnh
           </button>
@@ -427,6 +429,38 @@ const deleteGallery = async (item) => {
           <div v-for="item in galleryItems" :key="item.id" class="bg-obsidian rounded-lg overflow-hidden">
             <div class="h-36 bg-void">
               <img :src="item.image_url" :alt="item.title" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-sm font-medium text-ink truncate">{{ item.title }}</div>
+                <div class="text-[11px] text-ink-muted truncate">{{ item.subtitle }}</div>
+              </div>
+              <div class="flex gap-2 shrink-0 text-xs">
+                <button @click="openEditGallery(item)" type="button"
+                  class="text-gold-bright hover:underline">Sửa</button>
+                <button @click="deleteGallery(item)" type="button"
+                  class="text-ink-muted hover:text-crimson-bright">Xóa</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Printed Menu Images -->
+      <section class="bg-surface rounded-lg overflow-hidden">
+        <div class="px-6 py-4 bg-obsidian border-b border-gold/15 flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-medium uppercase tracking-wider text-gold-bright">Ảnh Menukort (Tab Menukort Billeder)</h2>
+          </div>
+          <button @click="openCreateGallery('menu_printed')" type="button"
+            class="px-3.5 py-1.5 rounded bg-gold hover:bg-gold-bright text-void text-xs font-semibold">
+            + Thêm trang menu
+          </button>
+        </div>
+        <div class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div v-for="item in printedMenuImages" :key="item.id" class="bg-obsidian rounded-lg overflow-hidden">
+            <div class="h-44 bg-void">
+              <img :src="item.image_url" :alt="item.title" class="w-full h-full object-cover object-top" />
             </div>
             <div class="p-3.5 flex items-center justify-between gap-2">
               <div class="min-w-0">

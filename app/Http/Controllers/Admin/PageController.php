@@ -62,10 +62,16 @@ class PageController extends Controller
             ->orderBy('sort_order')
             ->get();
 
+        $printedMenuImages = GalleryItem::query()
+            ->where('placement', 'menu_printed')
+            ->orderBy('sort_order')
+            ->get();
+
         return Inertia::render('Pages/Menu', [
             'blocks' => $blocks,
             'sections' => $sections,
             'galleryItems' => $galleryItems,
+            'printedMenuImages' => $printedMenuImages,
         ]);
     }
 
