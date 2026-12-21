@@ -156,7 +156,7 @@ class PageController extends Controller
             $meta = $block->meta ?? [];
             if (isset($input['meta']) && is_array($input['meta'])) {
                 $meta = array_merge($meta, $input['meta']);
-                if ($key === 'saigoner_values') {
+                if (in_array($key, ['saigoner_values', 'steps'], true)) {
                     $meta['items'] = array_values($input['meta']['items'] ?? []);
                 }
             }

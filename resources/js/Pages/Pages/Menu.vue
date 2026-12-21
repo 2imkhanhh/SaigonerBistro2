@@ -439,7 +439,7 @@ const deleteGallery = async (item) => {
         <div v-if="currentCategory" class="flex items-center gap-2 text-xs">
           <button type="button" @click="openCreateSection"
             class="px-3 py-1.5 rounded bg-gold hover:bg-gold-bright text-void font-semibold transition">
-            + Thêm danh mục thực đơn
+            + Thêm mục thực đơn
           </button>
           <button type="button" @click="openEditCategory(currentCategory)"
             class="px-3 py-1.5 rounded bg-surface text-ink-soft hover:text-gold-bright transition">
@@ -530,7 +530,7 @@ const deleteGallery = async (item) => {
                     </span>
                   </div>
                   <p v-if="item.description" class="text-xs text-ink-muted mt-0.5 leading-relaxed">{{ item.description
-                  }}
+                    }}
                   </p>
                 </div>
 
