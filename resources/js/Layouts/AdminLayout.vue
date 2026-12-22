@@ -60,7 +60,7 @@ const navGroups = [
       { label: 'Trang chủ', href: '/admin/pages/home', match: (url) => url === '/admin/pages/home' },
       { label: 'Menu', href: '/admin/pages/menu', match: (url) => url === '/admin/pages/menu' },
       { label: 'Take Away', href: '/admin/pages/take-away', match: (url) => url === '/admin/pages/take-away' },
-      { label: 'Liên hệ (Kontakt)', href: '/admin/pages/kontakt', match: (url) => url === '/admin/pages/kontakt' },
+      { label: 'Liên hệ', href: '/admin/pages/kontakt', match: (url) => url === '/admin/pages/kontakt' },
     ],
   },
 ];

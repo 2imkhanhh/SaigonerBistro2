@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\GalleryItem;
+use App\Models\MenuCategory;
 use App\Models\MenuItem;
-use App\Models\MenuSection;
 use App\Models\Review;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -16,10 +16,9 @@ class DashboardController extends Controller
     {
         return Inertia::render('Dashboard', [
             'stats' => [
-                'sections' => MenuSection::count(),
-                'items' => MenuItem::count(),
+                'categories' => MenuCategory::count(),
                 'available_items' => MenuItem::where('is_available', true)->count(),
-                'gallery' => GalleryItem::where('is_active', true)->count(),
+                'gallery' => GalleryItem::where('placement', 'menu_bento')->where('is_active', true)->count(),
                 'reviews' => Review::where('is_active', true)->count(),
             ],
         ]);

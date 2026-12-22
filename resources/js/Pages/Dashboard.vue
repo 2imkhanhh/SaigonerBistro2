@@ -20,14 +20,14 @@ defineProps({
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Link href="/admin/pages/menu" class="bg-surface p-5 rounded-lg transition-colors">
           <p class="text-xs uppercase tracking-wider text-ink-muted">Danh mục thực đơn</p>
-          <p class="text-2xl font-semibold text-gold-bright mt-1.5">{{ stats.sections }}</p>
+          <p class="text-2xl font-semibold text-gold-bright mt-1.5">{{ stats.categories }}</p>
         </Link>
         <Link href="/admin/pages/menu" class="bg-surface p-5 rounded-lg transition-colors">
           <p class="text-xs uppercase tracking-wider text-ink-muted">Món đang phục vụ</p>
-          <p class="text-2xl font-semibold text-gold-bright mt-1.5">{{ stats.available_items }} / {{ stats.items }}</p>
+          <p class="text-2xl font-semibold text-gold-bright mt-1.5">{{ stats.available_items }}</p>
         </Link>
-        <Link href="/admin/pages/home" class="bg-surface p-5 rounded-lg transition-colors">
-          <p class="text-xs uppercase tracking-wider text-ink-muted">Ảnh thư viện</p>
+        <Link href="/admin/pages/menu" class="bg-surface p-5 rounded-lg transition-colors">
+          <p class="text-xs uppercase tracking-wider text-ink-muted">Ảnh menu</p>
           <p class="text-2xl font-semibold text-gold-bright mt-1.5">{{ stats.gallery }}</p>
         </Link>
         <Link href="/admin/pages/home" class="bg-surface p-5 rounded-lg transition-colors">
@@ -44,32 +44,22 @@ defineProps({
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <Link href="/admin/pages/home" class="p-4 rounded-md bg-obsidian transition">
-            <h3 class="text-sm font-medium text-ink">Trang chủ </h3>
-            <p class="text-xs text-ink-muted mt-1">Banner, Spotlight, Om Os, Bếp trưởng, 6 Giá trị, Gallery &amp; Đánh
-              giá.
-            </p>
+            <h3 class="text-sm font-medium text-ink">Trang chủ</h3>
           </Link>
           <Link href="/admin/pages/menu" class="p-4 rounded-md bg-obsidian transition">
             <h3 class="text-sm font-medium text-ink">Thực đơn (Menu)</h3>
-            <p class="text-xs text-ink-muted mt-1">Banner, toàn bộ Tasting/Tapas/À la Carte/Cocktails/Wine &amp; Bento.
-            </p>
           </Link>
           <Link href="/admin/pages/take-away" class="p-4 rounded-md bg-obsidian transition">
             <h3 class="text-sm font-medium text-ink">Take Away</h3>
-            <p class="text-xs text-ink-muted mt-1">Banner, 3 bước Bestil - Afhent - Enjoy &amp; khối Klar til
-              afhentning.</p>
           </Link>
           <Link href="/admin/pages/kontakt" class="p-4 rounded-md bg-obsidian transition">
             <h3 class="text-sm font-medium text-ink">Liên hệ (Kontakt)</h3>
-            <p class="text-xs text-ink-muted mt-1">Banner, bài báo ØsterbroLIV &amp; ảnh báo chí.</p>
           </Link>
           <Link href="/admin/settings" class="p-4 rounded-md bg-obsidian transition">
             <h3 class="text-sm font-medium text-ink">Cài đặt &amp; Links</h3>
-            <p class="text-xs text-ink-muted mt-1">Link đặt bàn Tebi, Take Away, Instagram, Facebook &amp; Maps.</p>
           </Link>
           <Link href="/admin/opening-hours" class="p-4 rounded-md bg-obsidian transition">
             <h3 class="text-sm font-medium text-ink">Giờ mở cửa</h3>
-            <p class="text-xs text-ink-muted mt-1">Đồng bộ lịch mở cửa cho Kontakt, Take Away &amp; Footer.</p>
           </Link>
         </div>
       </div>

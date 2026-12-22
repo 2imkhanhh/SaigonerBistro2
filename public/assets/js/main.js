@@ -390,4 +390,93 @@
       positionTrack(trackIdx, true);
     }
   }
+
+  /* ------------------------------------------------------------------------
+     8. Single-Row Bento Carousel (Menu Page - Back & Forth at Ends)
+     ------------------------------------------------------------------------ */
+  const bentoCarousel = document.querySelector('[data-bento-carousel]');
+  if (bentoCarousel) {
+    const stage = bentoCarousel.querySelector('[data-bento-stage]');
+    const track = bentoCarousel.querySelector('[data-bento-track]');
+    const slides = Array.from(track.querySelectorAll('[data-bento-slide]'));
+    const btnPrev = bentoCarousel.querySelector('[data-bento-prev]');
+    const btnNext = bentoCarousel.querySelector('[data-bento-next]');
+
+    if (stage && track && slides.length > 0) {
+      let currentIndex = 0;
+
+      const getMaxIndex = () => {
+        const cardWidth = slides[0]?.offsetWidth || 1;
+        const visibleCount = Math.max(1, Math.round(stage.clientWidth / cardWidth));
+        return Math.max(0, slides.length - visibleCount);
+      };
+
+      const updateNavVisibility = () => {
+        const show = getMaxIndex() > 0;
+        if (btnPrev) btnPrev.style.display = show ? 'inline-flex' : 'none';
+        if (btnNext) btnNext.style.display = show ? 'inline-flex' : 'none';
+      };
+
+      const positionTrack = (idx, instant) => {
+        const maxIndex = getMaxIndex();
+        currentIndex = Math.max(0, Math.min(idx, maxIndex));
+
+        if (instant) {
+          track.style.transition = 'none';
+        }
+
+        const targetSlide = slides[currentIndex];
+        const offset = targetSlide ? -targetSlide.offsetLeft : 0;
+        track.style.transform = `translate3d(${offset.toFixed(1)}px, 0, 0)`;
+
+        if (instant) {
+          void track.offsetWidth;
+          track.style.transition = '';
+        }
+      };
+
+      if (btnNext) {
+        btnNext.addEventListener('click', () => {
+          const maxIndex = getMaxIndex();
+          if (maxIndex <= 0) return;
+          const nextIdx = currentIndex >= maxIndex ? 0 : currentIndex + 1;
+          positionTrack(nextIdx, false);
+        });
+      }
+
+      if (btnPrev) {
+        btnPrev.addEventListener('click', () => {
+          const maxIndex = getMaxIndex();
+          if (maxIndex <= 0) return;
+          const prevIdx = currentIndex <= 0 ? maxIndex : currentIndex - 1;
+          positionTrack(prevIdx, false);
+        });
+      }
+
+      let touchStartX = 0;
+      stage.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 45) {
+          const maxIndex = getMaxIndex();
+          if (maxIndex <= 0) return;
+          if (dx > 0) {
+            positionTrack(currentIndex <= 0 ? maxIndex : currentIndex - 1, false);
+          } else {
+            positionTrack(currentIndex >= maxIndex ? 0 : currentIndex + 1, false);
+          }
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        updateNavVisibility();
+        positionTrack(currentIndex, true);
+      });
+
+      updateNavVisibility();
+      positionTrack(0, true);
+    }
+  }
 })();

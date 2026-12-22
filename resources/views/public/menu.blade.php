@@ -256,27 +256,39 @@
                 <h2>{{ $hero?->subtitle ?? 'Fra vores bord til dit' }}</h2>
             </div>
 
-            <div class="bento-gallery" data-reveal>
-                @foreach ($galleryItems as $item)
-                    <div class="bento-card bento-card--portrait" data-lightbox="menu-photos"
-                        data-caption="{{ $item->caption ?? $item->title }}">
-                        <img src="{{ $item->image_url }}" alt="{{ $item->alt_text ?? $item->title }}" loading="lazy">
-                        <div class="bento-card__meta">
-                            <div>
-                                <div class="bento-card__title">{{ $item->title }}</div>
-                                @if ($item->subtitle)
-                                    <span class="bento-card__sub">{{ $item->subtitle }}</span>
-                                @endif
-                            </div>
-                            <span class="bento-card__zoom" aria-hidden="true">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="M12 5v14M5 12h14" />
-                                </svg>
-                            </span>
+            @if ($galleryItems->isNotEmpty())
+                <div class="bento-carousel" data-bento-carousel data-reveal>
+                    <button type="button" class="review-nav review-nav--prev bento-nav--prev" data-bento-prev
+                        aria-label="Forrige billede">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+
+                    <div class="bento-stage" data-bento-stage>
+                        <div class="bento-track" data-bento-track>
+                            @foreach ($galleryItems as $item)
+                                <div class="bento-card bento-card--slide" data-bento-slide
+                                    data-lightbox="menu-photos" data-caption="{{ $item->caption ?? $item->title }}">
+                                    <img src="{{ $item->image_url }}" alt="{{ $item->alt_text ?? $item->title }}">
+                                    <div class="bento-card__meta">
+                                        <div>
+                                            <div class="bento-card__title">{{ $item->title }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
                         </div>
                     </div>
-                @endforeach
-            </div>
+
+                    <button type="button" class="review-nav review-nav--next bento-nav--next" data-bento-next
+                        aria-label="Næste billede">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                    </button>
+                </div>
+            @endif
         </div>
     </section>
 

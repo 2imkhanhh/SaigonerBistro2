@@ -580,7 +580,6 @@ const deleteGallery = async (item) => {
           <div class="p-3.5 flex items-center justify-between gap-2">
             <div class="min-w-0">
               <div class="text-sm font-medium text-ink truncate">{{ item.title }}</div>
-              <div class="text-[11px] text-ink-muted truncate">{{ item.subtitle }}</div>
             </div>
             <div class="flex gap-2 shrink-0 text-xs">
               <button @click="openEditGallery(item)" type="button" class="text-gold-bright hover:underline">Sửa</button>
@@ -611,7 +610,6 @@ const deleteGallery = async (item) => {
           <div class="p-3.5 flex items-center justify-between gap-2">
             <div class="min-w-0">
               <div class="text-sm font-medium text-ink truncate">{{ item.title }}</div>
-              <div class="text-[11px] text-ink-muted truncate">{{ item.subtitle }}</div>
             </div>
             <div class="flex gap-2 shrink-0 text-xs">
               <button @click="openEditGallery(item)" type="button" class="text-gold-bright hover:underline">Sửa</button>
@@ -821,11 +819,6 @@ const deleteGallery = async (item) => {
           <div>
             <label class="block text-xs uppercase tracking-wider text-ink-soft mb-1">Tiêu đề</label>
             <input v-model="galleryForm.title" type="text" class="w-full px-3 py-2 rounded bg-void text-sm text-ink" />
-          </div>
-          <div>
-            <label class="block text-xs uppercase tracking-wider text-ink-soft mb-1">Phụ đề</label>
-            <input v-model="galleryForm.subtitle" type="text"
-              class="w-full px-3 py-2 rounded bg-void text-sm text-ink" />
           </div>
           <div>
             <label class="block text-xs uppercase tracking-wider text-ink-soft mb-1">Caption (Lightbox)</label>

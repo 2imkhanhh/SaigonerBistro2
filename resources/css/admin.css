@@ -20,6 +20,10 @@
 }
 
 @layer base {
+  html {
+    color-scheme: dark;
+  }
+
   button:not(:disabled),
   [role="button"] {
     cursor: pointer;
@@ -27,12 +31,15 @@
 
   textarea {
     field-sizing: content;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    resize: none;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
   }
 
   textarea::-webkit-scrollbar {
-    display: none;
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
   }
 
   ::-webkit-scrollbar {

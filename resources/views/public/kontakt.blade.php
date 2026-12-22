@@ -131,7 +131,21 @@
                 <a href="mailto:{{ $press?->meta['author_email'] ?? 'andre@osterbroliv.dk' }}" class="text-gold">{{ $press?->meta['author_email'] ?? 'andre@osterbroliv.dk' }}</a>
               </div>
 
-              {!! $press?->body !!}
+              @if(!empty($press?->meta['sections']))
+                @foreach($press->meta['sections'] as $sec)
+                  @if(($sec['type'] ?? 'paragraph') === 'heading')
+                    <h3>{{ $sec['text'] ?? '' }}</h3>
+                  @elseif(($sec['type'] ?? 'paragraph') === 'quote')
+                    <blockquote class="press-pullquote">{!! nl2br(e($sec['text'] ?? '')) !!}</blockquote>
+                  @elseif(($sec['type'] ?? 'paragraph') === 'highlight')
+                    <p><strong style="color:var(--gold-bright);">{{ $sec['text'] ?? '' }}</strong></p>
+                  @else
+                    <p>{{ $sec['text'] ?? '' }}</p>
+                  @endif
+                @endforeach
+              @else
+                {!! $press?->body !!}
+              @endif
             </article>
           </div>
 

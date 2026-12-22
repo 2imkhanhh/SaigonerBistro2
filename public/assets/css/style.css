@@ -1037,6 +1037,77 @@ p:last-child { margin-bottom: 0; }
   color: var(--bg-void);
 }
 
+/* Single-row Infinite Bento Carousel */
+.bento-carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.bento-stage {
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+}
+
+.bento-track {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  will-change: transform;
+  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.bento-card--slide {
+  flex: 0 0 calc((100% - 54px) / 4);
+  width: calc((100% - 54px) / 4);
+}
+
+.bento-carousel .bento-nav--prev,
+.bento-carousel .bento-nav--next {
+  position: static;
+  left: auto;
+  right: auto;
+  top: auto;
+  transform: none;
+  flex-shrink: 0;
+}
+
+.bento-carousel .bento-nav--prev:hover,
+.bento-carousel .bento-nav--next:hover {
+  transform: scale(1.06);
+}
+
+@media (max-width: 1024px) {
+  .bento-card--slide {
+    flex: 0 0 calc((100% - 36px) / 3);
+    width: calc((100% - 36px) / 3);
+  }
+}
+
+@media (max-width: 768px) {
+  .bento-carousel {
+    gap: 10px;
+  }
+  .bento-nav--prev,
+  .bento-nav--next {
+    width: 38px;
+    height: 38px;
+  }
+  .bento-card--slide {
+    flex: 0 0 calc((100% - 18px) / 2);
+    width: calc((100% - 18px) / 2);
+  }
+}
+
+@media (max-width: 520px) {
+  .bento-card--slide {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+}
+
 /* ==========================================================================
    Guest Reviews Carousel (Smooth Horizontal 3-Card Center Track)
    ========================================================================== */

@@ -148,9 +148,9 @@ class PageController extends Controller
 
             $input = $blocksInput[$key] ?? [];
             $updateData = [
-                'title' => $input['title'] ?? $block->title,
-                'subtitle' => $input['subtitle'] ?? $block->subtitle,
-                'body' => $input['body'] ?? $block->body,
+                'title' => array_key_exists('title', $input) ? $input['title'] : $block->title,
+                'subtitle' => array_key_exists('subtitle', $input) ? $input['subtitle'] : $block->subtitle,
+                'body' => array_key_exists('body', $input) ? $input['body'] : $block->body,
             ];
 
             $meta = $block->meta ?? [];
@@ -158,6 +158,9 @@ class PageController extends Controller
                 $meta = array_merge($meta, $input['meta']);
                 if (in_array($key, ['saigoner_values', 'steps'], true)) {
                     $meta['items'] = array_values($input['meta']['items'] ?? []);
+                }
+                if ($key === 'press_article') {
+                    $meta['sections'] = array_values($input['meta']['sections'] ?? []);
                 }
             }
 
