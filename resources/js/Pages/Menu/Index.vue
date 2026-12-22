@@ -349,7 +349,7 @@ const deleteItem = async (item) => {
           <div class="flex justify-end gap-2 pt-2">
             <button @click="editingSection = null" type="button" class="px-4 py-2 rounded bg-elevated text-ink-soft text-xs">Hủy</button>
             <button type="submit" :disabled="sectionForm.processing" class="px-4 py-2 rounded bg-gold hover:bg-gold-bright text-void text-xs font-semibold uppercase tracking-wider">
-              {{ sectionForm.processing ? 'Đang lưu...' : 'Lưu mục' }}
+              {{ sectionForm.processing ? 'Đang lưu...' : 'Lưu' }}
             </button>
           </div>
         </form>
@@ -385,7 +385,7 @@ const deleteItem = async (item) => {
           </div>
           <div class="flex justify-end gap-2 pt-2">
             <button @click="editingGroup = null; addingGroupToSectionId = null" type="button" class="px-4 py-2 rounded bg-elevated text-ink-soft text-xs">Hủy</button>
-            <button type="submit" :disabled="groupForm.processing" class="px-4 py-2 rounded bg-gold hover:bg-gold-bright text-void text-xs font-semibold uppercase tracking-wider">Lưu nhóm</button>
+            <button type="submit" :disabled="groupForm.processing" class="px-4 py-2 rounded bg-gold hover:bg-gold-bright text-void text-xs font-semibold uppercase tracking-wider">Lưu</button>
           </div>
         </form>
       </div>
@@ -431,7 +431,7 @@ const deleteItem = async (item) => {
           <div class="flex justify-end gap-2 pt-2">
             <button @click="closeItemModal" type="button" class="px-4 py-2 rounded bg-elevated text-ink-soft text-xs">Hủy</button>
             <button type="submit" :disabled="itemForm.processing" class="px-4 py-2 rounded bg-gold hover:bg-gold-bright text-void text-xs font-semibold uppercase tracking-wider">
-              {{ itemForm.processing ? 'Đang lưu...' : 'Lưu lại' }}
+              {{ itemForm.processing ? 'Đang lưu...' : 'Lưu' }}
             </button>
           </div>
         </form>

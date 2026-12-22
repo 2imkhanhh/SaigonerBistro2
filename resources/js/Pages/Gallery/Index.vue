@@ -212,7 +212,7 @@ const deleteItem = async (item) => {
           <div class="flex justify-end gap-2 pt-2">
             <button @click="modalOpen = false" type="button" class="px-4 py-2 rounded bg-elevated text-ink-soft text-xs">Hủy</button>
             <button type="submit" :disabled="form.processing" class="px-4 py-2 rounded bg-gold hover:bg-gold-bright text-void text-xs font-semibold uppercase tracking-wider">
-              {{ form.processing ? 'Đang lưu...' : 'Lưu ảnh' }}
+              {{ form.processing ? 'Đang lưu...' : 'Lưu' }}
             </button>
           </div>
         </form>

@@ -87,7 +87,7 @@ const submit = () => {
         <div class="px-6 py-4 bg-obsidian border-t border-gold/15 flex justify-end">
           <button type="submit" :disabled="form.processing"
             class="px-5 py-2 rounded-md bg-gold hover:bg-gold-bright text-void text-xs font-semibold uppercase tracking-wider transition disabled:opacity-50">
-            {{ form.processing ? 'Đang lưu...' : 'Lưu tất cả cài đặt' }}
+            {{ form.processing ? 'Đang lưu...' : 'Lưu' }}
           </button>
         </div>
       </section>

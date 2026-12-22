@@ -670,7 +670,7 @@ const deleteGallery = async (item) => {
       <div class="px-6 py-4 bg-obsidian border-t border-gold/15 flex justify-end">
         <button type="submit" :disabled="pageForm.processing"
           class="px-5 py-2 rounded bg-gold hover:bg-gold-bright text-void text-xs font-semibold uppercase tracking-wider">
-          {{ pageForm.processing ? 'Đang lưu...' : 'Lưu SEO & Banner' }}
+          {{ pageForm.processing ? 'Đang lưu...' : 'Lưu' }}
         </button>
       </div>
     </form>
@@ -717,7 +717,7 @@ const deleteGallery = async (item) => {
             <button @click="editingSection = null" type="button"
               class="px-4 py-2 rounded bg-elevated text-ink-soft text-xs">Hủy</button>
             <button type="submit" :disabled="sectionForm.processing"
-              class="px-4 py-2 rounded bg-gold text-void text-xs font-semibold uppercase">Lưu mục</button>
+              class="px-4 py-2 rounded bg-gold text-void text-xs font-semibold uppercase">Lưu</button>
           </div>
         </form>
       </div>
@@ -759,7 +759,7 @@ const deleteGallery = async (item) => {
             <button @click="editingGroup = null; addingGroupToSectionId = null" type="button"
               class="px-4 py-2 rounded bg-elevated text-ink-soft text-xs">Hủy</button>
             <button type="submit" :disabled="groupForm.processing"
-              class="px-4 py-2 rounded bg-gold text-void text-xs font-semibold uppercase">Lưu nhóm</button>
+              class="px-4 py-2 rounded bg-gold text-void text-xs font-semibold uppercase">Lưu</button>
           </div>
         </form>
       </div>
@@ -800,7 +800,7 @@ const deleteGallery = async (item) => {
             <button @click="editingItem = null; addingToGroupId = null" type="button"
               class="px-4 py-2 rounded bg-elevated text-ink-soft text-xs">Hủy</button>
             <button type="submit" :disabled="itemForm.processing"
-              class="px-4 py-2 rounded bg-gold text-void text-xs font-semibold uppercase">Lưu món</button>
+              class="px-4 py-2 rounded bg-gold text-void text-xs font-semibold uppercase">Lưu</button>
           </div>
         </form>
       </div>

@@ -474,7 +474,7 @@ const deleteValue = async (val, idx) => {
           <div class="px-6 py-4 bg-obsidian border-t border-gold/15 flex justify-end">
             <button type="submit" :disabled="form.processing"
               class="px-5 py-2.5 rounded bg-gold hover:bg-gold-bright text-void text-xs font-semibold uppercase tracking-wider">
-              {{ form.processing ? 'Đang lưu...' : 'Lưu nội dung Trang chủ' }}
+              {{ form.processing ? 'Đang lưu...' : 'Lưu' }}
             </button>
           </div>
         </section>

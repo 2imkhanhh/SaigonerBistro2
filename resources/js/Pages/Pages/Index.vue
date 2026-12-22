@@ -218,7 +218,7 @@ const submit = () => {
               class="px-4 py-2 rounded bg-elevated text-xs text-ink-soft">Hủy</button>
             <button type="submit" :disabled="form.processing"
               class="px-4 py-2 rounded bg-gold hover:bg-gold-bright text-void text-xs font-semibold uppercase tracking-wider">
-              {{ form.processing ? 'Đang lưu...' : 'Lưu thay đổi' }}
+              {{ form.processing ? 'Đang lưu...' : 'Lưu' }}
             </button>
           </div>
         </form>
